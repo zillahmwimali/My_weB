@@ -6,19 +6,18 @@ type NavItem = { label: string; href: string }
 
 const sections: NavItem[] = [
   { label: 'Ni Mi Nakushow', href: '/ni-mi-nakushow' },
-  { label: 'Musings', href: '/musings' },
   { label: 'Music', href: '/music' },
 ]
 
 // A section is active on its own URL and on anything beneath it,
-// e.g. /musings and /musings/on-rain.
+// e.g. /music and /music/first-recording.
 function isActive(currentPath: string, href: string): boolean {
   if (href === '/') return currentPath === '/'
   return currentPath === href || currentPath.startsWith(`${href}/`)
 }
 
 export default function SiteNav() {
-  // usePage().url is the URL Inertia is currently showing, e.g. "/musings?page=2"
+  // usePage().url is the URL Inertia is currently showing, e.g. "/music?page=2"
   const currentPath = usePage().url.split('?')[0]
   const readsActive = isActive(currentPath, '/reads')
 
@@ -27,8 +26,8 @@ export default function SiteNav() {
       aria-label="Main"
       // One set of links, rearranged by the grid:
       // mobile:  [Z ......... See my reads]
-      //          [Ni Mi Nakushow · Musings · Music]  (scrolls sideways if needed)
-      // desktop: [Z   Ni Mi Nakushow  Musings  Music   See my reads]
+      //          [Ni Mi Nakushow · Music]  (scrolls sideways if needed)
+      // desktop: [Z   Ni Mi Nakushow  Music   See my reads]
       className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-3 border-b border-rule pt-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8 md:py-6"
     >
       <Link

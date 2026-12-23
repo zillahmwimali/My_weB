@@ -21,15 +21,6 @@ export default function Me() {
 
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink/85 md:text-xl md:leading-relaxed">
             <p>
-              I build software with Ruby on Rails, React and TypeScript, and I care most about the
-              parts you don&rsquo;t see: how the data is shaped, why the architecture is the way it
-              is, and keeping software easy to change.
-            </p>
-            <p>
-              Some people think I&rsquo;m a chatterbox. Others think I&rsquo;m too silent.
-              They&rsquo;re both right.
-            </p>
-            <p>
               I wrote my first complete program about six years ago, one month into school, in
               Kotlin. I thought it was too simple to show anyone. I showed it anyway, and the room
               clapped. I&rsquo;ve been a little braver ever since.
@@ -41,17 +32,8 @@ export default function Me() {
               JavaScript.
             </p>
             <p>
-              When I finish something, it&rsquo;s beautiful. If I sense ugliness, I get
-              disappointed, think about it far too hard, and learn something. Some things are still
-              waiting for their turn. No effort to make something beautiful is ever lost.
-            </p>
-            <p>
-              The book that shifted my mind is <cite>Dear Ijeawele</cite>. I went in half a
-              feminist and came out questioning everything we&rsquo;re told to just accept.
-            </p>
-            <p>
-              These days I&rsquo;m working on ____. I just watched Yellowstone. My newest hobby is
-              looking for a hobby I&rsquo;ll love. The cat is not a hobby. The cat runs the menu.
+              I solve problems by building software, frontend and backend. I care about how it
+              works, why it&rsquo;s built that way, and how easy it is to change.
             </p>
           </div>
         </div>

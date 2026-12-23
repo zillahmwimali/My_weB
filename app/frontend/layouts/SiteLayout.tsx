@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { Link } from '@inertiajs/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Mail01Icon } from '@hugeicons/core-free-icons'
 import SiteNav from '@/components/SiteNav'
 import TornPaper from '@/components/TornPaper'
 
@@ -41,9 +44,13 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
         {/* The footer stays pinned at the bottom of the page */}
         <footer className="shrink-0 px-5 pb-6 sm:px-10 md:px-14 md:pb-8">
-          <p className="border-t border-rule pt-5 font-mono text-xs text-muted md:pt-6">
-            © {new Date().getFullYear()} Zillah · built with Rails &amp; React
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule pt-5 font-mono text-xs text-muted md:pt-6">
+            <p>© {new Date().getFullYear()} Zillah · built with Rails &amp; React</p>
+            <Link href="/letter-to-future-me" className="inline-flex items-center gap-1.5 transition-colors hover:text-plum">
+              <HugeiconsIcon icon={Mail01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+              a letter to future me
+            </Link>
+          </div>
         </footer>
       </div>
     </div>

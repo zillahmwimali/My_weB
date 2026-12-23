@@ -16,7 +16,9 @@ Rails.application.routes.draw do
   # Public site. The URL names match the navigation, not the controller names.
   root "home#show"
   get "ni-mi-nakushow", to: "notes#index",   as: :notes
-  get "musings",        to: "musings#index", as: :musings
   get "music",          to: "music#show",    as: :music
   get "reads",          to: "books#index",   as: :books
+
+  resources :hobbies, only: [ :index, :create ], path: "find-me-a-hobby"
+  resource :letter, only: :show, path: "letter-to-future-me"
 end
