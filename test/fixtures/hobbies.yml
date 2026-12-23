@@ -1,0 +1,25 @@
+pottery:
+  name: Pottery
+  note: Your hands will thank you.
+  suggested_by: Amina
+  status: reviewed
+  review: Messy, slow and wonderful. My first bowl leans like it has opinions.
+  rating: 4
+  tried_on: 2027-01-14
+
+chess:
+  name: Chess
+  status: trying
+
+birdwatching:
+  name: Birdwatching
+  suggested_by: Otieno
+  status: queued
+
+spam:
+  name: Buy cheap watches
+  status: pending
+
+skydiving:
+  name: Skydiving
+  status: declined
