@@ -11,7 +11,6 @@ type Props = {
   queued: Hobby[]
 }
 
-// A section with its label in the left margin, like the page headers
 function Section({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="mt-16 grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
@@ -33,12 +32,11 @@ export default function FindMeAHobby({ reviewed, trying, queued }: Props) {
     name: '',
     note: '',
     suggested_by: '',
-    website: '', // honeypot: hidden from people, tempting to bots
+    website: '', // honeypot
   })
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    // Rails expects the fields nested under "hobby" (params.expect(hobby: [...]))
     form.transform((data) => ({ hobby: data }))
     form.post('/find-me-a-hobby', {
       preserveScroll: true,
@@ -129,7 +127,6 @@ export default function FindMeAHobby({ reviewed, trying, queued }: Props) {
             />
           </div>
 
-          {/* Honeypot: off-screen and skipped by keyboards and screen readers */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label htmlFor="hobby-website">Website</label>
             <input

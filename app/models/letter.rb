@@ -1,13 +1,10 @@
 class Letter < ApplicationRecord
-  # Once sealed, a letter can't be changed: assigning to these after the record
-  # is saved raises ActiveRecord::ReadonlyAttributeError.
   attr_readonly :body, :opens_on
 
   validates :body, presence: true
   validates :opens_on, presence: true
   validate :opens_in_the_future, on: :create
 
-  # The letter on display is the most recently sealed one.
   def self.current
     order(created_at: :desc).first
   end
@@ -24,9 +21,7 @@ class Letter < ApplicationRecord
     [ (opens_on - today).to_i, 0 ].max
   end
 
-  # What the page may see. While sealed, the body is left out entirely:
-  # props are written into the page's HTML, so hiding it in React would not
-  # keep it secret.
+  # The body stays on the server until the letter opens.
   def public_attributes(today = Date.current)
     attributes = {
       sealed: sealed?(today),

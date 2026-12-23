@@ -1,5 +1,4 @@
-// "2027-01-14" → "14 Jan 2027". These dates have no time of day, so format
-// them in UTC to stop the visitor's time zone shifting them a day back.
+// Date-only values are formatted in UTC so the visitor's time zone can't shift the day.
 export function formatDate(isoDate: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',

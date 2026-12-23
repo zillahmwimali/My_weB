@@ -3,11 +3,6 @@
 
 @plugin '@tailwindcss/typography';
 
-/*
- * Satoshi as a variable font: one file per style covers every weight (300–900),
- * which is lighter than shipping a file per weight.
- * font-display: swap shows fallback text immediately instead of invisible text.
- */
 @font-face {
   font-family: 'Satoshi';
   src: url('../fonts/Satoshi-Variable.woff2') format('woff2');
@@ -24,16 +19,12 @@
   font-display: swap;
 }
 
-/*
- * Design tokens. In Tailwind v4 these generate utilities directly:
- * --color-plum gives bg-plum, text-plum, border-plum, and so on.
- */
 @theme {
   --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --color-desk: #ddcbc2; /* the surface around the page */
-  --color-paper: #f6f0ec; /* the page itself */
+  --color-desk: #ddcbc2;
+  --color-paper: #f6f0ec;
   --color-blush: #ede2dc;
   --color-ink: #211b20;
   --color-muted: #6e6267;
@@ -58,12 +49,6 @@
 }
 
 @layer components {
-  /*
-   * The content sits on a torn-edged book page resting on the desk.
-   * .book-page holds the content; the paper itself is drawn by .paper-layer
-   * elements behind it (see TornPaper.tsx), so the torn-edge filter never
-   * touches the text.
-   */
   .book-page {
     position: relative;
     isolation: isolate; /* keeps the paper layers' z-index local to the page */
@@ -73,13 +58,11 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    /* the spine shade is painted on the paper so it tears with the edge */
     background:
       linear-gradient(to right, rgb(33 27 32 / 0.08), rgb(33 27 32 / 0.025) 0.6rem, transparent 2rem)
         no-repeat,
       var(--color-paper);
     border-radius: 3px 8px 8px 3px;
-    /* roughen the edge first, then cast a shadow that follows the torn outline */
     filter: url(#torn-edge) drop-shadow(0 18px 24px rgb(70 32 52 / 0.22))
       drop-shadow(0 1px 1px rgb(33 27 32 / 0.08));
   }
@@ -91,11 +74,9 @@
     filter: url(#torn-edge-under) drop-shadow(0 1px 1px rgb(33 27 32 / 0.12));
   }
 
-  /* The page's scrolling area: no visible scrollbar; the edge fades hint at more */
   .page-scroll {
-    scrollbar-width: none; /* Firefox, and Chrome/Edge 121+ */
+    scrollbar-width: none;
     overscroll-behavior: contain;
-    /* text fades softly into the paper at the top and bottom instead of being sliced */
     mask-image: linear-gradient(
       to bottom,
       transparent,
@@ -106,7 +87,7 @@
   }
 
   .page-scroll::-webkit-scrollbar {
-    display: none; /* older Safari and Chrome */
+    display: none;
   }
 
   @media (width < 40rem) {

@@ -1,5 +1,4 @@
 class HobbiesController < InertiaController
-  # Rails 8's built-in rate limiting: at most 5 suggestions per visitor (IP) per hour.
   rate_limit to: 5, within: 1.hour, only: :create,
              with: -> { redirect_to hobbies_path, alert: "That's a lot of hobbies! Try again in a little while." }
 
@@ -14,11 +13,10 @@ class HobbiesController < InertiaController
   end
 
   def create
-    # Honeypot: a field real visitors never see. Bots fill every field, so if it
-    # has a value we pretend all went well and quietly save nothing.
+    # Honeypot: only bots fill this field in, so pretend success and save nothing.
     return redirect_to(hobbies_path, notice: thanks) if params.dig(:hobby, :website).present?
 
-    hobby = Hobby.new(hobby_params) # always starts as pending
+    hobby = Hobby.new(hobby_params)
 
     if hobby.save
       redirect_to hobbies_path, notice: thanks
@@ -29,8 +27,6 @@ class HobbiesController < InertiaController
 
   private
 
-  # Only these three fields can come from a visitor. Status, review and rating
-  # can't be set from the form, even by someone crafting their own request.
   def hobby_params
     params.expect(hobby: [ :name, :note, :suggested_by ])
   end

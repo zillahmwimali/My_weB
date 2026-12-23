@@ -1,10 +1,4 @@
 class Hobby < ApplicationRecord
-  # The life of a suggestion:
-  #   pending  - just sent by a visitor; hidden until Z approves it
-  #   queued   - approved, waiting its turn ("up next")
-  #   trying   - Z is trying it right now
-  #   reviewed - tried, with an honest review
-  #   declined - not going on the list; never shown
   enum :status, {
     pending: "pending",
     queued: "queued",
@@ -13,7 +7,6 @@ class Hobby < ApplicationRecord
     declined: "declined"
   }, default: :pending, validate: true
 
-  # Statuses visitors are allowed to see
   PUBLIC_STATUSES = %w[queued trying reviewed].freeze
 
   scope :publicly_visible, -> { where(status: PUBLIC_STATUSES) }
@@ -31,8 +24,7 @@ class Hobby < ApplicationRecord
     validates :tried_on, presence: true
   end
 
-  # The fields a visitor may see. Props are public (they are written into the
-  # page's HTML), so this is an explicit allow-list rather than as_json.
+  # Explicit allow-list: props are written into the page's HTML.
   def public_attributes
     {
       id: id,

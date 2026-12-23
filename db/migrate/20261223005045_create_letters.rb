@@ -4,7 +4,7 @@ class CreateLetters < ActiveRecord::Migration[8.1]
       t.text :body, null: false
       t.date :opens_on, null: false
 
-      t.timestamps # created_at doubles as the day the letter was sealed
+      t.timestamps
     end
   end
 end

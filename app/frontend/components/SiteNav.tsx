@@ -9,31 +9,23 @@ const sections: NavItem[] = [
   { label: 'Music', href: '/music' },
 ]
 
-// A section is active on its own URL and on anything beneath it,
-// e.g. /music and /music/first-recording.
 function isActive(currentPath: string, href: string): boolean {
   if (href === '/') return currentPath === '/'
   return currentPath === href || currentPath.startsWith(`${href}/`)
 }
 
 export default function SiteNav() {
-  // usePage().url is the URL Inertia is currently showing, e.g. "/music?page=2"
   const currentPath = usePage().url.split('?')[0]
   const readsActive = isActive(currentPath, '/reads')
 
   return (
     <nav
       aria-label="Main"
-      // One set of links, rearranged by the grid:
-      // mobile:  [Z ......... See my reads]
-      //          [Ni Mi Nakushow · Music]  (scrolls sideways if needed)
-      // desktop: [Z   Ni Mi Nakushow  Music   See my reads]
       className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-3 border-b border-rule pt-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8 md:py-6"
     >
       <Link
         href="/"
         aria-current={isActive(currentPath, '/') ? 'page' : undefined}
-        // "Z" alone is unclear to screen readers, so give the link a fuller name
         aria-label="Z, home"
         className="justify-self-start text-2xl font-black tracking-tight transition-colors hover:text-plum"
       >
@@ -50,7 +42,6 @@ export default function SiteNav() {
                 aria-current={active ? 'page' : undefined}
                 className={[
                   'relative block py-1 text-[0.95rem] whitespace-nowrap transition-colors md:text-base',
-                  // the active page gets a small plum dot under its label
                   "after:absolute after:-bottom-1.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-plum after:transition-opacity after:content-['']",
                   active
                     ? 'text-ink after:opacity-100'

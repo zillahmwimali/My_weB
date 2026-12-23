@@ -1,5 +1,3 @@
-// Mirrors Letter#public_attributes in app/models/letter.rb.
-// While sealed, the server leaves `body` out entirely.
 type LetterBase = {
   sealed_on: string
   opens_on: string

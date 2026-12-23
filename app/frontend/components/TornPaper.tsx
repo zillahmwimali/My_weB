@@ -1,9 +1,4 @@
-// Decorative paper layers with torn, uneven edges. They sit behind the page
-// content, so only the paper's outline is roughened and the text stays crisp.
-//
-// How the torn edge works: feTurbulence generates random noise, and
-// feDisplacementMap pushes the edge pixels of each layer around by that noise.
-// Each layer uses a different seed so the two edges never line up.
+// Paper layers behind the content, so the torn-edge filter never distorts the text.
 export default function TornPaper() {
   return (
     <>
@@ -20,9 +15,7 @@ export default function TornPaper() {
         </defs>
       </svg>
 
-      {/* the page underneath, peeking out at the right and bottom */}
       <div aria-hidden="true" className="paper-layer paper-layer--under" />
-      {/* the page itself */}
       <div aria-hidden="true" className="paper-layer" />
     </>
   )
